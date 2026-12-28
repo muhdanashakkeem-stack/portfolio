@@ -1,43 +1,76 @@
-import { Phone, MessageCircle } from "lucide-react";
-import ContactButton from "@/components/ContactButton";
+import { Phone, MessageCircle, Mail } from "lucide-react";
 
-const PHONE_DISPLAY = "+91 7736023972";
-const PHONE_HREF = "tel:+917736023972";
-const WHATSAPP_HREF = "https://wa.me/917736023972";
+const CONTACT_LINKS = {
+  phoneHref: "tel:+917736023972",
+  whatsappHref: "https://wa.me/917736023972",
+  emailHref: "mailto:muhdanashakkeem@gmail.com",
+  instagramHref: "https://instagram.com/__muhammedanas",
+};
+
+function InstagramIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
 
 export default function ContactSection() {
   return (
-    <section className="section" id="contact">
+    <section className="section" id="contact" aria-label="Contact">
       <div className="container">
-        <div className="glass-card contact-cta-box">
-          <span className="section-kicker">06 // Get In Touch</span>
-          <h2>Ready to Collaborate on Your Next Project?</h2>
-          <p>
-            Reach out directly for Full Stack Python Development, web projects, or collaboration opportunities.
-          </p>
-
-          <a
-            href={PHONE_HREF}
-            className="hero-qual-pill"
-            aria-label={`Phone number ${PHONE_DISPLAY}`}
-            style={{ marginBottom: 4, fontSize: "0.96rem", padding: "9px 20px" }}
-          >
-            <Phone size={16} />
-            <span>{PHONE_DISPLAY}</span>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "16px",
+          }}
+        >
+          <a href={CONTACT_LINKS.phoneHref} className="btn btn-primary" style={{ minWidth: "190px" }}>
+            <Phone size={18} aria-hidden="true" />
+            Call Me
           </a>
 
-          <div className="hero-cta-group" style={{ marginBottom: 0, justifyContent: "center" }}>
-            <ContactButton label="Contact" />
-            <a
-              href={WHATSAPP_HREF}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
-            >
-              <MessageCircle size={18} />
-              WhatsApp Me
-            </a>
-          </div>
+          <a
+            href={CONTACT_LINKS.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            style={{ minWidth: "190px" }}
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            WhatsApp Me
+          </a>
+
+          <a href={CONTACT_LINKS.emailHref} className="btn btn-primary" style={{ minWidth: "190px" }}>
+            <Mail size={18} aria-hidden="true" />
+            Send Email
+          </a>
+
+          <a
+            href={CONTACT_LINKS.instagramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary"
+            style={{ minWidth: "190px" }}
+          >
+            <InstagramIcon />
+            Visit Instagram
+          </a>
         </div>
       </div>
     </section>
