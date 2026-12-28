@@ -1,57 +1,73 @@
-# Muhammed Anas Hakkeem — Portfolio
+# Muhammed Anas Hakkeem | Personal Portfolio
 
-A responsive, single-page personal portfolio built with HTML, CSS, and JavaScript in one `index.html` file.
+Welcome to my personal portfolio! 👋
 
-## Project structure
+I am **Muhammed Anas Hakkeem**, an aspiring **Full Stack Python Developer** with an academic background in **Electrical & Electronics Engineering**.
 
-```text
-portfolio/
-├── index.html
-├── README.md
-└── public/
-    ├── resume.pdf
-    └── assets/
-        └── profile-photo.jpg
-```
+This portfolio showcases my professional journey, educational background, technical skills, academic projects, and interests in software development and emerging technologies.
 
-## Add your profile photo
+---
 
-Place your photo at:
+## 👨‍💻 About Me
 
-`public/assets/profile-photo.jpg`
+I am passionate about technology, software development, and innovation. I enjoy learning new skills, building creative projects, and exploring the connection between software and electronics.
 
-If the file is not present, the page displays a temporary MAH placeholder.
+My goal is to grow as a **Full Stack Python Developer** and contribute to meaningful real-world projects.
 
-## Update contact details
+## 🎓 Education
 
-Open `index.html` and edit the `CONTACT` object near the bottom of the file. Note that values embedded in public website source code can be inspected by visitors.
+- Diploma in Electrical & Electronics Engineering.
+- Full Stack Python Development – Learning and Skill Development.
 
-## Resume
+## 💻 Technical Skills
 
-Place your PDF at `public/resume.pdf`. If your original file is in a ZIP archive, extract it first and copy the PDF into this location.
+- Python
+- HTML
+- CSS
+- JavaScript
+- React
+- Next.js
+- SQL
+- Git & GitHub
 
-## Run locally
+## ⚡ Engineering & Technical Interests
 
-Open `index.html` in a browser. For a local static server, you can use the VS Code Live Server extension.
+- Electrical & Electronics Engineering
+- Embedded Systems
+- ESP32
+- Internet of Things (IoT)
+- Medical Field Sensing
+- HVAC Fundamentals
+- Electrical Systems
 
-## Publish with GitHub Pages
+## 🚀 Academic Year Project
 
-1. Create a GitHub repository named `portfolio` (or another name).
-2. Upload the contents of this folder to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select the `main` branch and `/ (root)` folder, then save.
-6. Wait for GitHub Pages to publish the site.
+### ESP32-Based Medical Field Sensing
 
-## Git commands
+An academic project focused on exploring ESP32-based sensing applications in the medical field.
 
-```bash
-git init
-git add .
-git commit -m "Initial portfolio website"
-git branch -M main
-git remote add origin YOUR_GITHUB_REPOSITORY_URL
-git push -u origin main
-```
+The project involves the use of embedded systems and sensor-based concepts for medical-related monitoring applications.
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual repository URL. Never commit passwords, access tokens, or private credentials.
+## 📚 Training & Learning
+
+- Full Stack Python Development
+- Electrical & Electronics Engineering
+- Data and Communication Wiring
+- HVAC Fundamentals
+- Software Development
+
+## 🌟 Career Objective
+
+To develop my skills in software development, explore innovative technologies, and build practical applications while continuously learning and growing as a developer.
+
+## 🤝 Connect With Me
+
+- **GitHub**: [muhdanashakkeem-stack](https://github.com/muhdanashakkeem-stack)
+- **Instagram**: [@__muhammedanas](https://instagram.com/__muhammedanas)
+- **Email**: [muhdanashakkeem@gmail.com](mailto:muhdanashakkeem@gmail.com)
+
+---
+
+⭐ Thank you for visiting my portfolio!
+
+Made with ❤️ by **Muhammed Anas Hakkeem**
