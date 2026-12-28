@@ -82,7 +82,7 @@ export default function ContactModal({ isOpen, onClose }) {
               </div>
             </div>
             <a href={PRIVATE_CONTACT.phoneHref} className="btn btn-primary btn-sm">
-              Call Now
+              Contact
             </a>
           </div>
 

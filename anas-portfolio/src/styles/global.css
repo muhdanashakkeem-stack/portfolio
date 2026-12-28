@@ -388,7 +388,6 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: 54% 0%;
-  filter: grayscale(100%) contrast(1.06);
 }
 
 /* ==========================================================================
@@ -453,7 +452,6 @@ button {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 54% 12%;
-  filter: grayscale(100%) contrast(1.06);
 }
 
 .about-body {

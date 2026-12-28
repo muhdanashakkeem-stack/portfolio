@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ExternalLink, X } from "lucide-react";
 
 const PORTFOLIO_PROJECTS = [
   {
@@ -11,9 +11,10 @@ const PORTFOLIO_PROJECTS = [
     image: "/assets/images/proj-python.jpg",
     description:
       "Full-stack task and team workflow web application powered by Python, Django REST Framework, PostgreSQL, and a responsive dark dashboard.",
+    details:
+      "Structured with clean REST API endpoints, database models, authentication flows, and a responsive frontend dashboard built for managing team tasks and project progress.",
     tech: ["Python", "Django", "REST API", "PostgreSQL"],
     github: "https://github.com/muhdanashakkeem-stack",
-    demo: "#portfolio",
   },
   {
     id: "react-analytics-ui",
@@ -22,9 +23,10 @@ const PORTFOLIO_PROJECTS = [
     image: "/assets/images/proj-react.jpg",
     description:
       "Modern Next.js App Router and React JS application featuring reusable UI components, client/server rendering, and responsive layouts.",
+    details:
+      "Built using Next.js App Router architecture, modular reusable components, clean client-side interactivity, and responsive grid layouts for desktop, tablet, and mobile.",
     tech: ["Next.js", "React JS", "JavaScript", "CSS3"],
     github: "https://github.com/muhdanashakkeem-stack",
-    demo: "#portfolio",
   },
   {
     id: "web-commerce-hub",
@@ -33,9 +35,10 @@ const PORTFOLIO_PROJECTS = [
     image: "/assets/images/proj-web.jpg",
     description:
       "Clean, SEO-friendly e-commerce web application built with semantic HTML5, modern CSS Grid/Flexbox, and Python Flask backend integration.",
+    details:
+      "Designed around semantic markup, fast-loading responsive product cards, mobile-first spacing, and lightweight Flask routing ready for backend catalog integration.",
     tech: ["HTML5", "CSS3", "JavaScript", "Flask"],
     github: "https://github.com/muhdanashakkeem-stack",
-    demo: "#portfolio",
   },
 ];
 
@@ -51,6 +54,20 @@ function GitHubIcon() {
 
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedProject]);
 
   const filtered =
     activeCategory === "All"
@@ -113,16 +130,88 @@ export default function Portfolio() {
                     <GitHubIcon />
                     GitHub
                   </a>
-                  <a href={project.demo} className="btn btn-primary btn-sm">
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => setSelectedProject(project)}
+                  >
                     <ExternalLink size={15} />
                     Live Demo
-                  </a>
+                  </button>
                 </div>
               </div>
             </article>
           ))}
         </div>
       </div>
+
+      {selectedProject && (
+        <div
+          className="modal-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="projectModalTitle"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedProject(null);
+          }}
+        >
+          <div className="modal-card" style={{ width: "min(620px, 100%)", padding: 0, overflow: "hidden" }}>
+            <div style={{ position: "relative" }}>
+              <img
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }}
+              />
+              <button
+                type="button"
+                className="modal-close-btn"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project preview"
+                style={{ position: "absolute", top: 14, right: 14, background: "rgba(18, 18, 18, 0.85)" }}
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div style={{ padding: "24px" }}>
+              <span className="section-kicker" style={{ marginBottom: 6 }}>{selectedProject.category}</span>
+              <h3 id="projectModalTitle" style={{ fontSize: "1.3rem", marginBottom: 10 }}>
+                {selectedProject.title}
+              </h3>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.94rem", marginBottom: 12 }}>
+                {selectedProject.description}
+              </p>
+              <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginBottom: 18 }}>
+                {selectedProject.details}
+              </p>
+              <div className="skill-tags" style={{ marginBottom: 20 }}>
+                {selectedProject.tech.map((t) => (
+                  <span key={t} className="skill-tag highlight">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "space-between", alignItems: "center" }}>
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <GitHubIcon />
+                  View on GitHub
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  Close Preview
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
