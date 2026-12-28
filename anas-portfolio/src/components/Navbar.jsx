@@ -1,13 +1,16 @@
+"use client";
+
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X, Mail } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#academic-projects" },
-  { label: "Portfolio", href: "#portfolio" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Education", href: "/#education" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Projects", href: "/#academic-projects" },
+  { label: "Portfolio", href: "/portfolio" },
 ];
 
 export default function Navbar({ onOpenContact }) {
@@ -27,21 +30,21 @@ export default function Navbar({ onOpenContact }) {
   return (
     <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="#home" className="nav-brand" aria-label="Muhammed Anas Hakkeem Home">
+        <Link href="/" className="nav-brand" aria-label="Muhammed Anas Hakkeem Home" onClick={handleNavClick}>
           <span className="nav-brand-badge">MA</span>
           <span>Anas Hakkeem</span>
-        </a>
+        </Link>
 
         <nav className={`nav-links ${menuOpen ? "open" : ""}`} aria-label="Main Navigation">
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="nav-link"
               onClick={handleNavClick}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

@@ -1,8 +1,9 @@
 # Dependencies
 node_modules/
 
-# Production build output
-dist/
+# Next.js build output
+.next/
+out/
 
 # Logs
 *.log

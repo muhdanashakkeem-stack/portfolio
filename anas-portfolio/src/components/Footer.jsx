@@ -1,3 +1,7 @@
+"use client";
+
+import Link from "next/link";
+
 export default function Footer({ onOpenContact }) {
   return (
     <footer className="footer">
@@ -7,11 +11,11 @@ export default function Footer({ onOpenContact }) {
         </p>
 
         <div className="footer-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#education">Education</a>
-          <a href="#skills">Skills</a>
-          <a href="#portfolio">Portfolio</a>
+          <Link href="/#home">Home</Link>
+          <Link href="/#about">About</Link>
+          <Link href="/#education">Education</Link>
+          <Link href="/#skills">Skills</Link>
+          <Link href="/portfolio">Portfolio</Link>
           <button type="button" onClick={onOpenContact} style={{ color: "#ff7000", fontWeight: 700 }}>
             Contact Me
           </button>

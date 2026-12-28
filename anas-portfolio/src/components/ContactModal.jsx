@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect } from "react";
-import { X, Phone, MessageCircle, Mail, Instagram, ShieldCheck } from "lucide-react";
+import { X, Phone, MessageCircle, Mail, ShieldCheck } from "lucide-react";
 
 const PRIVATE_CONTACT = {
   phoneDisplay: "+91 7736023972",
@@ -11,6 +13,16 @@ const PRIVATE_CONTACT = {
   instagramDisplay: "@__muhammedanas",
   instagramHref: "https://instagram.com/__muhammedanas",
 };
+
+function InstagramIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
 
 export default function ContactModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -112,7 +124,7 @@ export default function ContactModal({ isOpen, onClose }) {
           <div className="contact-row">
             <div className="contact-row-info">
               <div className="contact-row-icon">
-                <Instagram size={18} />
+                <InstagramIcon />
               </div>
               <div>
                 <span className="contact-row-label">Instagram</span>

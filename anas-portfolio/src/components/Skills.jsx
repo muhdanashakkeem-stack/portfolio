@@ -5,6 +5,7 @@ const FULL_STACK_SKILLS = [
   "Django / Flask",
   "REST APIs",
   "React JS",
+  "Next.js",
   "JavaScript (ES6+)",
   "HTML5 & CSS3",
   "SQL / PostgreSQL",

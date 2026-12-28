@@ -1,7 +1,12 @@
-import { ArrowRight, FolderGit2, Mail, Cpu } from "lucide-react";
-import { Link } from "react-router-dom";
+"use client";
 
-export default function Hero({ onOpenContact }) {
+import Link from "next/link";
+import { ArrowRight, FolderGit2, Mail, Cpu } from "lucide-react";
+import { useContactModal } from "@/components/SiteShell";
+
+export default function Hero() {
+  const { openContact } = useContactModal();
+
   return (
     <section className="hero" id="home">
       <div className="container hero-grid">
@@ -17,12 +22,12 @@ export default function Hero({ onOpenContact }) {
 
           <p className="hero-summary">
             Motivated Full Stack Python Developer and EEE Diploma graduate passionate
-            about building scalable Python web backends, responsive React JS interfaces,
-            and practical engineering solutions that bridge software and hardware.
+            about building scalable Python web backends, responsive React &amp; Next.js
+            interfaces, and practical engineering solutions that bridge software and hardware.
           </p>
 
           <div className="hero-cta-group">
-            <Link to="/portfolio" className="btn btn-primary">
+            <Link href="/portfolio" className="btn btn-primary">
               <FolderGit2 size={18} />
               Portfolio
               <ArrowRight size={17} />
@@ -30,7 +35,7 @@ export default function Hero({ onOpenContact }) {
             <button
               type="button"
               className="btn btn-outline"
-              onClick={onOpenContact}
+              onClick={openContact}
             >
               <Mail size={18} />
               Contact Me
