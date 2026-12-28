@@ -29,7 +29,7 @@ export default function Hero() {
           <div className="hero-cta-group">
             <Link href="/portfolio" className="btn btn-primary">
               <FolderGit2 size={18} />
-              Portfolio
+              Projects
               <ArrowRight size={17} />
             </Link>
             <button

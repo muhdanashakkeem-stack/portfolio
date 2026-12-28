@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, Mail } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/#home" },
@@ -10,10 +10,9 @@ const NAV_ITEMS = [
   { label: "Education", href: "/#education" },
   { label: "Skills", href: "/#skills" },
   { label: "Projects", href: "/#academic-projects" },
-  { label: "Portfolio", href: "/portfolio" },
 ];
 
-export default function Navbar({ onOpenContact }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -49,15 +48,6 @@ export default function Navbar({ onOpenContact }) {
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
-            className="btn btn-primary btn-sm"
-            onClick={onOpenContact}
-          >
-            <Mail size={16} />
-            Contact Me
-          </button>
-
           <button
             type="button"
             className="nav-toggle"

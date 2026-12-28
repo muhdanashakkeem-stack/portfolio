@@ -21,7 +21,7 @@ export default function SiteShell({ children }) {
 
   return (
     <ContactContext.Provider value={{ openContact }}>
-      <Navbar onOpenContact={openContact} />
+      <Navbar />
       {children}
       <Footer onOpenContact={openContact} />
       <ContactModal isOpen={contactOpen} onClose={closeContact} />

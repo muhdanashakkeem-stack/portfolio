@@ -215,7 +215,7 @@ button {
 }
 
 .nav-actions {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 12px;
 }
@@ -1031,6 +1031,10 @@ button {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
+  }
+
+  .nav-actions {
+    display: flex;
   }
 
   .nav-toggle {
