@@ -1,4 +1,4 @@
-import { Code2, Wrench, Terminal } from "lucide-react";
+import { Code2, Wrench, Terminal, Palette } from "lucide-react";
 
 const FULL_STACK_SKILLS = [
   "Python",
@@ -12,6 +12,17 @@ const FULL_STACK_SKILLS = [
   "Git & GitHub",
 ];
 
+const DESIGN_SKILLS = [
+  "UI/UX Design",
+  "Glass UI Design",
+  "Graphics Design",
+  "Figma",
+  "Adobe Photoshop",
+  "Adobe Illustrator",
+  "Wireframing",
+  "Prototyping",
+];
+
 const SOFTWARE_SKILLS = ["AutoCAD Electrical", "MATLAB", "VS Code", "ESP32 / IoT"];
 
 export default function Skills() {
@@ -20,9 +31,9 @@ export default function Skills() {
       <div className="container">
         <div className="section-head">
           <span className="section-kicker">03 // Technical Skills</span>
-          <h2 className="section-title">Technical &amp; Engineering Skills</h2>
+          <h2 className="section-title">Technical, Design &amp; Engineering Skills</h2>
           <p className="section-subtitle">
-            Full Stack Python development stack paired with practical electrical, electronics, and engineering software skills.
+            Full Stack Python development, Graphics &amp; Glass UI/UX Design, and practical electrical and electronics engineering skills.
           </p>
         </div>
 
@@ -36,6 +47,22 @@ export default function Skills() {
             </div>
             <div className="skill-tags">
               {FULL_STACK_SKILLS.map((skill) => (
+                <span key={skill} className="skill-tag highlight">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </article>
+
+          <article className="glass-card skill-card">
+            <div className="skill-card-head">
+              <div className="skill-icon-box">
+                <Palette size={20} />
+              </div>
+              <h3>Graphics &amp; UI/UX Design</h3>
+            </div>
+            <div className="skill-tags">
+              {DESIGN_SKILLS.map((skill) => (
                 <span key={skill} className="skill-tag highlight">
                   {skill}
                 </span>

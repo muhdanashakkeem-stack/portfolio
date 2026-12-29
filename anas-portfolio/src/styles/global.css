@@ -88,18 +88,21 @@ button {
 }
 
 .glass-card {
-  background-color: var(--bg-card);
+  background: linear-gradient(145deg, rgba(30, 30, 30, 0.78), rgba(20, 20, 20, 0.68));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: transform var(--transition-base), border-color var(--transition-base),
-    background-color var(--transition-base);
+    background-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .glass-card:hover {
   transform: translateY(-5px);
-  background-color: var(--bg-card-hover);
+  background: linear-gradient(145deg, rgba(36, 36, 36, 0.86), rgba(24, 24, 24, 0.78));
   border-color: var(--border-accent);
+  box-shadow: var(--shadow-card), 0 0 28px rgba(255, 112, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* ==========================================================================
@@ -584,7 +587,7 @@ button {
    ========================================================================== */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
 

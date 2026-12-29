@@ -40,9 +40,21 @@ const PORTFOLIO_PROJECTS = [
     tech: ["HTML5", "CSS3", "JavaScript", "Flask"],
     github: "https://github.com/muhdanashakkeem-stack",
   },
+  {
+    id: "glass-ui-graphics",
+    title: "GlassUI — Graphics & UI/UX Design System",
+    category: "UI/UX & Graphics",
+    image: "/assets/images/proj-design.jpg",
+    description:
+      "Dark glassmorphism UI kit, brand identity graphics, typography scale, and interactive Figma prototypes crafted for modern web apps.",
+    details:
+      "Combines frosted glass surfaces, high-contrast orange accents, vector brand marks, and accessible UX flows from wireframe to production handoff.",
+    tech: ["Figma", "Glass UI", "Photoshop", "Illustrator"],
+    github: "https://github.com/muhdanashakkeem-stack",
+  },
 ];
 
-const CATEGORIES = ["All", "Full Stack Python", "React JS", "Web Development"];
+const CATEGORIES = ["All", "Full Stack Python", "React JS", "Web Development", "UI/UX & Graphics"];
 
 function GitHubIcon() {
   return (
