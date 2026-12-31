@@ -7,9 +7,10 @@ Next.js (App Router) + TypeScript + Tailwind CSS + Supabase.
 
 ## 1. Set up Supabase
 1. Create a project at supabase.com.
-2. Authentication > Users > Add user: create your admin email and password. Turn off public sign-ups under Authentication > Providers > Email if you don't need them.
-3. Open `supabase/schema.sql`, replace `YOUR_ADMIN_EMAIL` with your admin email, and run it in SQL Editor.
-4. Settings > API: copy the Project URL and the **anon public** key.
+2. Disable public sign-ups under Authentication > Providers > Email and enable TOTP MFA under Authentication > MFA.
+3. Run `supabase/schema.sql` and `supabase/security-v2.sql` in SQL Editor. Admin write access is enforced strictly by the backend role (`app_metadata.role = 'admin'`) and MFA (`aal2`) — no admin email, phone, or WhatsApp number is stored in the codebase.
+4. Assign `{"role": "admin"}` in `raw_app_meta_data` for your predefined administrator user UUID in the Supabase SQL Editor (see commented example in `supabase/security-v2.sql`).
+5. Settings > API: copy the Project URL and the **anon public** key.
 
 ## 2. Run locally
 ```bash
